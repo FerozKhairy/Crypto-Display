@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Crypto Display Price</title>
+</head>
+
+<body>
+
+    <div class="overlay" id="overlay">
+        <div class="dialogBox">
+            <span class="close-btn" id="closeModal">&times;<!--the button symbol or emoji's code--></span>
+            <div class="dialogHeader">
+                <img id="coinIcon" src="" alt="Coin Icon">
+                <h1 id="dialogTitle"></h1>
+            </div>
+            <div class="dialogContent">
+                <div class="description">
+                    <h2 id="coinName"></h2>
+                    <p id="dialogDescription"></p>
+                </div>
+                <div class="status">
+                    <div class="dialog-container">
+                        <div class="coin-info">
+                            <h3>🪙 Basic Info</h3>
+                            <p><strong>Category: </strong><span id="category"></span></p>
+                            <p><strong>Rank: #</strong><span id="rank"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="dialog-container">
+                        <div class="coin-market">
+                            <h3>📊 Market Data</h3>
+                            <p title="Price of coins."><strong>Price:</strong> <span id="price"></span></p>
+                            <p title="Market cap: the entire value of coin."><strong>Market Cap:</strong> <span
+                                    id="marketCap"></span></p>
+                            <p title="How much has been sold and baught today."><strong>Volume (24h):</strong> <span
+                                    id="volume24h"></span></p>
+                            <p title="Amount of coins that exist.">
+                                <strong>Supply:</strong> <span id="supply"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="dialog-container">
+                        <div class="coin-performance">
+                            <h3>📈 Performance</h3>
+
+                            <p title="The price change over the last 24."><strong>24h: </strong><span
+                                    id="change24h"></span></p>
+                            <p title="the price change over the last 7 days."><strong>7d: </strong><span
+                                    id="change7d"></span></p>
+                            <p title="the price change over the last 30 days."><strong>30d: </strong><span
+                                    id="change30d"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="dialog-container">
+                        <div class="coin-links">
+                            <h3>🔗 Links</h3>
+                            <p><a id="OfficialWebsite" href="" target="_blank">Official Website</a>
+                            </p>
+                            <p><a id="coinBase" href="" target="_blank">blockchain.com</a></p>
+                            <p><a id="twitter" href="" target="_blank">Twitter</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="wrapper">
+        <div class="container">
+            <h1 class="heading">Crypto Display</h1>
+            <main class="layout">
+                <table>
+                    <thead>
+                        <tr class="tableHeading">
+                            <th>#</th>
+                            <th title="The cryptocurrency symbol or name.">Asset</th>
+                            <th title="The latest price of the coin in USD.">Price</th>
+                            <th title="The total market value of the cryptocurrency.">Market Cap</th>
+                            <th title="The price change percentage in the last 24 hours.">Change</th>
+                            <th title="The total trading volume of the coin in the last 24 hours.">24h Volume</th>
+                            <th title="The highest and lowest price of the coin in the last 24 hours.">High/Low</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="BTC-USD">
+                            <td>1</td>
+                            <td><img src="./Icon/Bitcoin.png" alt="btc"> Bitcoin
+                            </td>
+                            <td id="btcusd"></td>
+                            <td id="btc-mc"></td>
+                            <td id="change-BTC-USD"></td>
+                            <td id="volume-BTC-USD"></td>
+                            <td id="highlow-BTC-USD">
+
+                            </td>
+                        </tr>
+
+                        <tr id="ETH-USD">
+                            <td>2</td>
+                            <td><img src="./Icon/Ethereum.png" alt="etc"> ETH-USD</td>
+                            <td id="ethusd"></td>
+                            <td id="eth-mc"></td>
+                            <td id="change-ETH-USD"></td>
+                            <td id="volume-ETH-USD"></td>
+                            <td id="highlow-ETH-USD"></td>
+                        </tr>
+                        <tr id="LTC-USD">
+                            <td>3</td>
+                            <td><img src="./Icon/Litecoin.png" alt="ltc"> LTC-USD</td>
+                            <td id="ltcusd"></td>
+                            <td id="ltc-mc"></td>
+                            <td id="change-LTC-USD"></td>
+                            <td id="volume-LTC-USD"></td>
+                            <td id="highlow-LTC-USD"></td>
+                        </tr>
+                        <tr id="ADA-USD">
+                            <td>4</td>
+                            <td><img src="./Icon/Cardano.png" alt="ada"> ADA-USD</td>
+                            <td id="adausd"></td>
+                            <td id="ada-mc"></td>
+                            <td id="change-ADA-USD"></td>
+                            <td id="volume-ADA-USD"></td>
+                            <td id="highlow-ADA-USD"></td>
+                        </tr>
+                        <tr id="DOGE-USD">
+                            <td>5</td>
+                            <td><img src="./Icon/Dogecoin.png" alt="doge"> DOGE</td>
+                            <td id="dogeusd"></td>
+                            <td id="doge-mc"></td>
+                            <td id="change-DOGE-USD"></td>
+                            <td id="volume-DOGE-USD"></td>
+                            <td id="highlow-DOGE-USD"></td>
+                        </tr>
+                        <tr id="SOL-USD">
+                            <td>6</td>
+                            <td><img src="./Icon/Solana.png" alt="sol"> SOLONA</td>
+                            <td id="solusd"></td>
+                            <td id="sol-mc"></td>
+                            <td id="change-SOL-USD"></td>
+                            <td id="volume-SOL-USD"></td>
+                            <td id="highlow-SOL-USD"></td>
+                        </tr>
+                        <tr id="XRP-USD">
+                            <td>7</td>
+                            <td><img src="./Icon/XRP.png" alt="xrp"> XRP</td>
+                            <td id="xrpusd"></td>
+                            <td id="xrp-mc"></td>
+                            <td id="change-XRP-USD"></td>
+                            <td id="volume-XRP-USD"></td>
+                            <td id="highlow-XRP-USD"></td>
+                        </tr>
+                        <tr id="DOT-USD">
+                            <td>8</td>
+                            <td><img src="./Icon/Polkadot.png" alt="dot"> DOT</td>
+                            <td id="dotusd"></td>
+                            <td id="dot-mc"></td>
+                            <td id="change-DOT-USD"></td>
+                            <td id="volume-DOT-USD"></td>
+                            <td id="highlow-DOT-USD"></td>
+                        </tr>
+                        <tr id="BCH-USD">
+                            <td>9</td>
+                            <td><img src="./Icon/Bitcoin Cash.png" alt="bch"> BCH</td>
+                            <td id="bchusd"></td>
+                            <td id="bch-mc"></td>
+                            <td id="change-BCH-USD"></td>
+                            <td id="volume-BCH-USD"></td>
+                            <td id="highlow-BCH-USD"></td>
+                        </tr>
+                        <tr id="LINK-USD">
+                            <td>10</td>
+                            <td><img src="./Icon/Chainlink.png" alt="link"> LINK</td>
+                            <td id="linkusd"></td>
+                            <td id="link-mc"></td>
+                            <td id="change-LINK-USD"></td>
+                            <td id="volume-LINK-USD"></td>
+                            <td id="highlow-LINK-USD"></td>
+                        </tr>
+                        <tr id="MATIC-USD">
+                            <td>11</td>
+                            <td><img src="./Icon/Polygon.png" alt="matic"> MATIC</td>
+                            <td id="maticusd"></td>
+                            <td id="matic-mc"></td>
+                            <td id="change-MATIC-USD"></td>
+                            <td id="volume-MATIC-USD"></td>
+                            <td id="highlow-MATIC-USD"></td>
+                        </tr>
+                        <tr id="SHIB-USD">
+                            <td>12</td>
+                            <td><img src="./Icon/Shiba Inu.png" alt="shiba"> SHIBA</td>
+                            <td id="shibusd"></td>
+                            <td id="shib-mc"></td>
+                            <td id="change-SHIB-USD"></td>
+                            <td id="volume-SHIB-USD"></td>
+                            <td id="highlow-SHIB-USD"></td>
+                        </tr>
+                        <tr id="MKR-USD">
+                            <td>13</td>
+                            <td><img src="./Icon/Maker.png" alt="mkr"> MKR</td>
+                            <td id="mkrusd"></td>
+                            <td id="mkr-mc"></td>
+                            <td id="change-MKR-USD"></td>
+                            <td id="volume-MKR-USD"></td>
+                            <td id="highlow-MKR-USD"></td>
+                        </tr>
+                        <tr id="ATOM-USD">
+                            <td>14</td>
+                            <td><img src="./Icon/Cosmos.png" alt="atom"> ATOM</td>
+                            <td id="atomusd"></td>
+                            <td id="atom-mc"></td>
+                            <td id="change-ATOM-USD"></td>
+                            <td id="volume-ATOM-USD"></td>
+                            <td id="highlow-ATOM-USD"></td>
+                        </tr>
+                        <tr id="AVAX-USD">
+                            <td>15</td>
+                            <td><img src="./Icon/Avalanche.png" alt="avax"> AVAX</td>
+                            <td id="avaxusd"></td>
+                            <td id="avax-mc"></td>
+                            <td id="change-AVAX-USD"></td>
+                            <td id="volume-AVAX-USD"></td>
+                            <td id="highlow-AVAX-USD"></td>
+                        </tr>
+                        <tr id="UNI-USD">
+                            <td>16</td>
+                            <td><img src="./Icon/Uniswap.png" alt="uni"> UNI</td>
+                            <td id="uniusd"></td>
+                            <td id="uni-mc"></td>
+                            <td id="change-UNI-USD"></td>
+                            <td id="volume-UNI-USD"></td>
+                            <td id="highlow-UNI-USD"></td>
+                        </tr>
+                        <tr id="XLM-USD">
+                            <td>17</td>
+                            <td><img src="./Icon/Stellar.png" alt="xlm"> XLM</td>
+                            <td id="xlmusd"></td>
+                            <td id="xlm-mc"></td>
+                            <td id="change-XLM-USD"></td>
+                            <td id="volume-XLM-USD"></td>
+                            <td id="highlow-XLM-USD"></td>
+                        </tr>
+                        <tr id="ETC-USD">
+                            <td>18</td>
+                            <td><img src="./Icon/Ethereum Classic.png" alt="etc"> ETC</td>
+                            <td id="etcusd"></td>
+                            <td id="etc-mc"></td>
+                            <td id="change-ETC-USD"></td>
+                            <td id="volume-ETC-USD"></td>
+                            <td id="highlow-ETC-USD"></td>
+                        </tr>
+                        <tr id="FIL-USD">
+                            <td>19</td>
+                            <td><img src="./Icon/Filecoin.png" alt="fil"> FIL</td>
+                            <td id="filusd"></td>
+                            <td id="fil-mc"></td>
+                            <td id="change-FIL-USD"></td>
+                            <td id="volume-FIL-USD"></td>
+                            <td id="highlow-FIL-USD"></td>
+                        </tr>
+                        <tr id="ICP-USD">
+                            <td>20</td>
+                            <td><img src="./Icon/Internet Computer.png" alt="icp"> ICP</td>
+                            <td id="icpusd"></td>
+                            <td id="icp-mc"></td>
+                            <td id="change-ICP-USD"></td>
+                            <td id="volume-ICP-USD"></td>
+                            <td id="highlow-ICP-USD"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </main>
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
